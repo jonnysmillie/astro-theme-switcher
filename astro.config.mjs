@@ -24,13 +24,20 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     build: {
+      // Vite 8's default CSS minifier. Kept explicit so production CSS
+      // stays on Lightning CSS if that default changes again.
       cssMinify: "lightningcss",
-      minify: "terser",
-      terserOptions: {
-          compress: {
-            drop_console: true, // Remove console.log in production
-            drop_debugger: true,
+      // Oxc is Vite 8's default JavaScript minifier and replaces Terser.
+      // dropConsole keeps the previous production behavior of stripping logs.
+      rolldownOptions: {
+        output: {
+          minify: {
+            compress: {
+              dropConsole: true,
+              dropDebugger: true,
+            },
           },
+        },
       },
     },
   },
@@ -38,6 +45,8 @@ export default defineConfig({
     inlineStylesheets: "auto",
     assets: "_assets",
   },
+  // Astro 7's default is "jsx", which removes spaces between inline elements.
+  // HTML-aware compression keeps the spacing this template was written with.
   compressHTML: true,
   image: {
     domains: [],

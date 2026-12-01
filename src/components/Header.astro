@@ -237,8 +237,8 @@ import ModeToggle from "./ModeToggle.tsx";
 <script is:inline>
   (function() {
     function initMenu() {
-      var button = document.getElementById('mobile-menu-button');
-      var menu = document.getElementById('mobile-menu');
+      const button = document.getElementById('mobile-menu-button');
+      const menu = document.getElementById('mobile-menu');
       
       if (!button || !menu) {
         setTimeout(initMenu, 100);
@@ -248,7 +248,7 @@ import ModeToggle from "./ModeToggle.tsx";
       button.onclick = function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var isExpanded = button.getAttribute('aria-expanded') === 'true';
+        const isExpanded = button.getAttribute('aria-expanded') === 'true';
         button.setAttribute('aria-expanded', String(!isExpanded));
         if (isExpanded) {
           menu.classList.add('hidden');

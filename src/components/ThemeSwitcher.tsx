@@ -29,8 +29,10 @@ export default function ThemeSwitcher() {
   const themeNames = getThemeNames();
 
   useEffect(() => {
-    // Initialize theme on mount
+    // Read storage after hydration. The server render cannot see localStorage,
+    // so this first update has to happen in an effect.
     const theme = getTheme();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only storage sync
     setCurrentTheme(theme);
     
     // Listen for theme changes from other components

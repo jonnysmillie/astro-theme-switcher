@@ -17,7 +17,7 @@
  * This separation allows the theme system to be used independently of UI components.
  */
 
-import { getThemeIds, getThemeById, getThemeNames as getThemeNamesFromRegistry, type Theme } from '../themes';
+import { getThemeIds, getThemeById, getThemeNames as getThemeNamesFromRegistry } from '../themes';
 import { applyTheme, getCurrentTheme, getCurrentMode, setMode as setModeUtil } from '../themes/utils';
 
 export type ThemeId = string;

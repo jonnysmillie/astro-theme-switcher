@@ -43,7 +43,8 @@ async function importThemeUtils() {
   } catch (error) {
     throw new Error(
       `Could not import theme utilities: ${error instanceof Error ? error.message : String(error)}\n` +
-      'Make sure to run this script with tsx: npm run generate-themes'
+      'Make sure to run this script with tsx: npm run generate-themes',
+      { cause: error }
     );
   }
 }
@@ -51,7 +52,11 @@ async function importThemeUtils() {
 /**
  * Generate CSS for a theme
  */
-async function generateThemeCSSFile(themeDir: string, themeId: string, utils: any): Promise<void> {
+async function generateThemeCSSFile(
+  themeDir: string,
+  themeId: string,
+  utils: Awaited<ReturnType<typeof importThemeUtils>>
+): Promise<void> {
   const tokensPath = join(themeDir, 'tokens.ts');
   const metaPath = join(themeDir, 'meta.json');
   const cssPath = join(themeDir, 'theme.css');

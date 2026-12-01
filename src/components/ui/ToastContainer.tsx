@@ -34,6 +34,11 @@ export interface ToastItem extends ToastProps {
   id: string;
 }
 
+interface ToastHostWindow extends Window {
+  __realToast?: typeof toast;
+  __processToastQueue?: () => void;
+}
+
 let toastIdCounter = 0;
 const toastListeners: Array<(toasts: ToastItem[]) => void> = [];
 let toasts: ToastItem[] = [];
@@ -62,17 +67,18 @@ export default function ToastContainer() {
   useEffect(() => {
     // Set up the real toast function and process any queued toasts
     if (typeof window !== 'undefined') {
-      (window as any).__realToast = toast;
+      const host = window as ToastHostWindow;
+      host.__realToast = toast;
       // Process any toasts that were queued before this component loaded
-      if ((window as any).__processToastQueue) {
-        (window as any).__processToastQueue();
-      }
+      host.__processToastQueue?.();
     }
 
     const listener = (newToasts: ToastItem[]) => {
       setToastList(newToasts);
     };
     toastListeners.push(listener);
+    // Pick up toasts queued before this container subscribed.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync external toast queue on mount
     setToastList([...toasts]);
     
     return () => {
