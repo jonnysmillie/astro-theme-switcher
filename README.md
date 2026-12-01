@@ -19,31 +19,31 @@ A production-ready, token-based themeable design system for Astro. Build beautif
 
 ### Core Framework
 
-- **Astro** `^6.0.5` - The web framework for content-driven websites
+- **Astro** `^7.4.13` - The web framework for content-driven websites
 
 ### Integrations
 
-- **@astrojs/react** `^5.0.0` - React integration for Astro
-- **@astrojs/mdx** `^5.0.1` - MDX support for writing JSX in Markdown
-- **@astrojs/sitemap** `^3.7.1` - Sitemap generation
-- **astro-icon** `^1.1.5` - Icon component library
+- **@astrojs/react** `^7.1.9` - React integration for Astro
+- **@astrojs/mdx** `^8.1.6` - MDX support for writing JSX in Markdown
+- **@astrojs/sitemap** `^3.7.6` - Sitemap generation
+- **astro-icon** `^1.2.0` - Icon component library
 
 ### Styling
 
-- **tailwindcss** `^4.1.18` - Utility-first CSS framework
-- **@tailwindcss/vite** `^4.1.18` - Tailwind CSS Vite plugin
-- **@tailwindcss/typography** `^0.5.19` - Typography plugin for beautiful markdown styling
-- **sass** `^1.97.2` - CSS preprocessor
+- **tailwindcss** `^4.3.5` - Utility-first CSS framework
+- **@tailwindcss/vite** `^4.3.5` - Tailwind CSS Vite plugin
+- **@tailwindcss/typography** `^0.5.20` - Typography plugin for beautiful markdown styling
+- **sass** `^1.108.2` - CSS preprocessor
 
 ### UI & Animation
 
-- **framer-motion** `^12.24.7` - Production-ready motion library for React
-- **react** `^19.2.3` - UI library
-- **react-dom** `^19.2.3` - React DOM renderer
+- **framer-motion** `^14.14.0` - Production-ready motion library for React
+- **react** `^19.3.1` - UI library
+- **react-dom** `^19.3.1` - React DOM renderer
 
 ### Icons
 
-- **@iconify-json/tabler** `^1.2.26` - Tabler icon set for astro-icon
+- **@iconify-json/tabler** `^1.2.49` - Tabler icon set for astro-icon
 
 ## 📁 Project Structure
 
@@ -81,7 +81,7 @@ A production-ready, token-based themeable design system for Astro. Build beautif
 
 ### Prerequisites
 
-- Node.js 22.23.4 or higher (required for Astro 6; includes the October 2026 security fixes)
+- Node.js 22.23.4 or higher (required for Astro 7; includes the October 2026 security fixes)
 - npm, pnpm, or yarn
 
 ### Installation

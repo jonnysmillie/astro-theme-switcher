@@ -18,8 +18,10 @@ export default function ModeToggle() {
   const [currentMode, setCurrentMode] = useState<Mode>('light');
 
   useEffect(() => {
-    // Initialize mode on mount
+    // Read storage after hydration. The server render cannot see localStorage,
+    // so this first update has to happen in an effect.
     const mode = getMode();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only storage sync
     setCurrentMode(mode);
     
     // Listen for mode changes

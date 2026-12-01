@@ -10,6 +10,5 @@
   "files.associations": {
     "*.astro": "astro"
   },
-  "prettier.documentSelectors": ["**/*.astro"],
-  "eslint.ignorePatterns": ["dist/**", "node_modules/**"]
+  "prettier.documentSelectors": ["**/*.astro"]
 }

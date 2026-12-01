@@ -19,11 +19,11 @@ export interface TableColumn {
   key: string;
   label: string;
   sortable?: boolean;
-  render?: (value: any, row: any) => string;
+  render?: (value: unknown, row: Record<string, unknown>) => string;
 }
 
 export interface Props {
-  data: Record<string, any>[];
+  data: Record<string, unknown>[];
   columns: TableColumn[];
   searchable?: boolean;
   sortable?: boolean;
@@ -168,7 +168,7 @@ const motionEasing = 'var(--token-motion-easing-default)';
           >
             {columns.map((column) => {
               const value = row[column.key];
-              const displayValue = column.render ? column.render(value, row) : String(value || '');
+              const displayValue = column.render ? column.render(value, row) : String(value ?? '');
               
               return (
                 <td

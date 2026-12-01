@@ -339,7 +339,7 @@ import { SITE } from "../config/site.mjs";
           window.__processToastQueue = function() {
             if (window.__realToast && window.__toastQueue.length > 0) {
               while (window.__toastQueue.length > 0) {
-                var queuedToast = window.__toastQueue.shift();
+                const queuedToast = window.__toastQueue.shift();
                 window.__realToast(queuedToast);
               }
             }

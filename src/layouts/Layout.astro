@@ -131,7 +131,7 @@ const robotsContent = [
 				
 				// Set mode (default based on system preference if not set)
 				// Architecture: Respects user's system preference if no explicit choice
-				let mode = storedMode === 'light' || storedMode === 'dark' 
+				const mode = storedMode === 'light' || storedMode === 'dark' 
 					? storedMode 
 					: (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 				document.documentElement.setAttribute('data-mode', mode);
